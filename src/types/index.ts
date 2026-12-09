@@ -5,6 +5,7 @@ export type CourseCategory =
   | 'Pattern Making'
   | 'Draping'
   | 'Textiles'
+  | 'Technical Textiles'
   | 'Illustration'
   | 'Couture';
 

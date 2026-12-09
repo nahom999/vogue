@@ -20,7 +20,7 @@ export const IMAGES = {
   couture: require('../../assets/images/course-couture.jpg'),
   assignmentBodice: require('../../assets/images/assignment-bodice.jpg'),
   instructorAmara: require('../../assets/images/instructor-amara.jpg'),
-  studentAvatar: require('../../assets/images/student-avatar.jpg'),
+  studentAvatar: require('../../assets/images/student-avatar.png'),
   portfolioDraped: require('../../assets/images/portfolio-draped.jpg'),
   portfolioTextile: require('../../assets/images/portfolio-textile.jpg'),
   portfolioFinal: require('../../assets/images/portfolio-final.jpg'),
@@ -67,6 +67,7 @@ export const CATEGORIES: CourseCategory[] = [
   'Pattern Making',
   'Draping',
   'Textiles',
+  'Technical Textiles',
   'Illustration',
   'Couture',
 ];
@@ -672,6 +673,689 @@ export const COURSES: Course[] = [
           'Frame garment movement, lighting, and posture for portfolio and press lookbooks.',
         keyTakeaways: [
           'Shoot 3:4 portrait frames in directional natural light to highlight seam craft.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+    ],
+  },
+  {
+    id: 'course-fiber-science',
+    title: 'Fiber Science & Polymer Morphology',
+    subtitle: 'Natural cellulose, protein fibers, and synthetic polymer structure.',
+    category: 'Textiles',
+    level: 'Beginner',
+    instructor: INSTRUCTORS.julian,
+    rating: 4.9,
+    reviewCount: 88,
+    lessonCount: 4,
+    duration: '3h 15m',
+    image: IMAGES.textiles,
+    overview:
+      'Understand fashion textiles from the molecular level upward. Examine cotton, linen, wool, silk, and regenerated cellulosic fibers under microscopy, moisture regain, and tensile behavior.',
+    outcomes: [
+      'Identify natural and manufactured fibers via burn, solubility, and cross-section tests',
+      'Relate crystallinity and polymer orientation to drape, luster, and recovery',
+      'Select optimal fiber blends for tailored outerwear versus fluid eveningwear',
+    ],
+    lessons: [
+      {
+        id: 'fs-l1',
+        courseId: 'course-fiber-science',
+        number: 1,
+        title: 'Natural Cellulose & Protein Structures',
+        duration: '20 min',
+        overview:
+          'Compare cotton convolutions, flax bast bundles, wool scales, and silk fibroin.',
+        keyTakeaways: [
+          'Amorphous regions govern moisture absorption while crystalline regions provide strength.',
+        ],
+        notes: [
+          {
+            id: 'n-fs1',
+            timestamp: '06:05',
+            text: 'Degummed mulberry silk exhibits triangular cross-sections that refract light softly.',
+          },
+        ],
+        resources: [
+          {
+            id: 'r-fs1',
+            title: 'Fiber Identification Lab Matrix.pdf',
+            type: 'Guide',
+            size: '1.7 MB',
+          },
+        ],
+        qa: [],
+      },
+      {
+        id: 'fs-l2',
+        courseId: 'course-fiber-science',
+        number: 2,
+        title: 'Regenerated & Synthetic Filaments',
+        duration: '22 min',
+        overview:
+          'Explore viscose, lyocell, polyester, and elastane spinneret engineering.',
+        keyTakeaways: [
+          'Closed-loop lyocell spinning preserves high wet tenacity and clean drape.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'fs-l3',
+        courseId: 'course-fiber-science',
+        number: 3,
+        title: 'Moisture Regain & Thermal Behavior',
+        duration: '19 min',
+        overview:
+          'Measure hydrophilic swelling, glass-transition temperatures, and heat-setting stability.',
+        keyTakeaways: [
+          'Heat-setting polyester above Tg locks in pleats and dimensional stability.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'fs-l4',
+        courseId: 'course-fiber-science',
+        number: 4,
+        title: 'Blend Selection for Atelier Silhouettes',
+        duration: '21 min',
+        overview:
+          'Match fiber blends to tailored coats, bias eveningwear, and crisp shirting.',
+        keyTakeaways: [
+          'Wool-silk blends pair wool resilience with silk luster and fluid hand.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+    ],
+  },
+  {
+    id: 'course-spinning',
+    title: 'Yarn Spinning & Twist Mechanics',
+    subtitle: 'Carding, combing, ring vs. rotor spinning, and ply-balance control.',
+    category: 'Textiles',
+    level: 'Intermediate',
+    instructor: INSTRUCTORS.julian,
+    rating: 4.8,
+    reviewCount: 64,
+    lessonCount: 4,
+    duration: '3h 30m',
+    image: IMAGES.portfolioTextile,
+    overview:
+      'Trace staple fibers from raw bale opening through drafting and twist insertion. Learn how yarn count, S/Z twist direction, and plying transform hand-feel, torque, and pilling resistance.',
+    outcomes: [
+      'Calculate linear yarn density across Tex, Denier, and English Cotton Count (Ne)',
+      'Balance single and plied yarn twist to prevent fabric skew after laundering',
+      'Compare ring-spun, compact-spun, worsted, and air-jet yarn aesthetics',
+    ],
+    lessons: [
+      {
+        id: 'sp-l1',
+        courseId: 'course-spinning',
+        number: 1,
+        title: 'Drafting, Twist Multiplier & Yarn Count',
+        duration: '21 min',
+        overview:
+          'Balance twist-per-inch with staple length to optimize strength without harshness.',
+        keyTakeaways: [
+          'Higher twist multipliers raise tensile strength up to an optimum point before stiffening.',
+        ],
+        notes: [
+          {
+            id: 'n-sp1',
+            timestamp: '08:30',
+            text: 'Low-twist knitting yarns favor lofty warmth; high-twist voile yarns give crisp drape.',
+          },
+        ],
+        resources: [
+          {
+            id: 'r-sp1',
+            title: 'Yarn Count Conversion Calculator.pdf',
+            type: 'Template',
+            size: '1.0 MB',
+          },
+        ],
+        qa: [],
+      },
+      {
+        id: 'sp-l2',
+        courseId: 'course-spinning',
+        number: 2,
+        title: 'Ring, Worsted & Fancy Bouclé Spinning',
+        duration: '24 min',
+        overview:
+          'Specify combed worsted suiting yarns and textured couture novelty yarns.',
+        keyTakeaways: [
+          'Combing removes short fibers below 12 mm to produce lustrous suiting yarns.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'sp-l3',
+        courseId: 'course-spinning',
+        number: 3,
+        title: 'Rotor, Air-Jet & Compact Systems',
+        duration: '20 min',
+        overview:
+          'Contrast hairiness, pilling resistance, and production economics across modern frames.',
+        keyTakeaways: [
+          'Compact spinning condenses the spinning triangle to reduce surface hairiness.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'sp-l4',
+        courseId: 'course-spinning',
+        number: 4,
+        title: 'Plying, Torque Balance & Crepe Yarns',
+        duration: '22 min',
+        overview:
+          'Engineer two-ply balance and high-twist crepe tension for fluid couture drape.',
+        keyTakeaways: [
+          'Z-on-S plying cancels residual torque and keeps jersey seams straight.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+    ],
+  },
+  {
+    id: 'course-weaving',
+    title: 'Loom Weaving & Jacquard Structures',
+    subtitle: 'Plain, twill, satin weaves, point-paper drafting, and selvedge tension.',
+    category: 'Textiles',
+    level: 'Intermediate',
+    instructor: INSTRUCTORS.claire,
+    rating: 4.9,
+    reviewCount: 79,
+    lessonCount: 5,
+    duration: '4h 10m',
+    image: IMAGES.patternMaking,
+    overview:
+      'Master woven cloth architecture from warp beaming to rapier and jacquard shedding. Draft point-paper weave plans and calculate cover factor, crimp, and bias stability.',
+    outcomes: [
+      'Draft lifting plans and tie-ups for plain, herringbone twill, and 5-end satin',
+      'Calculate warp/weft cover factor and fabric GSM from ends-per-inch specs',
+      'Diagnose reed marks, warp streaks, and selvedge curling on woven yardage',
+    ],
+    lessons: [
+      {
+        id: 'wv-l1',
+        courseId: 'course-weaving',
+        number: 1,
+        title: 'Primary Weaves & Point-Paper Drafting',
+        duration: '23 min',
+        overview:
+          'Map warp-up and weft-up interlacing grids for tailored suiting and silk satin.',
+        keyTakeaways: [
+          'Longer float lengths increase fabric luster and tear strength while lowering abrasion resistance.',
+        ],
+        notes: [
+          {
+            id: 'n-wv1',
+            timestamp: '05:50',
+            text: '2/2 twill offers balanced drape and diagonal recovery ideal for structured trousers.',
+          },
+        ],
+        resources: [
+          {
+            id: 'r-wv1',
+            title: '8-Shaft Weave Point-Paper Pack.pdf',
+            type: 'Template',
+            size: '1.5 MB',
+          },
+        ],
+        qa: [],
+      },
+      {
+        id: 'wv-l2',
+        courseId: 'course-weaving',
+        number: 2,
+        title: 'Jacquard Brocade & Double-Cloth',
+        duration: '25 min',
+        overview:
+          'Program multi-layer double-faced wool coats and figured silk jacquards.',
+        keyTakeaways: [
+          'Stitching threads bind upper and lower warp layers invisibly for reversible outerwear.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'wv-l3',
+        courseId: 'course-weaving',
+        number: 3,
+        title: 'Cover Factor, Crimp & Fabric GSM',
+        duration: '22 min',
+        overview:
+          'Calculate warp/weft density and yarn take-up before issuing mill loom specs.',
+        keyTakeaways: [
+          'High warp crimp increases longitudinal extensibility and alters bias hang.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'wv-l4',
+        courseId: 'course-weaving',
+        number: 4,
+        title: 'Selvedge Architecture & Loom Tension',
+        duration: '20 min',
+        overview:
+          'Prevent temple marks, edge puckering, and weft-skew across rapier looms.',
+        keyTakeaways: [
+          'Match selvedge weave density to ground cloth to avoid wave distortion.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'wv-l5',
+        courseId: 'course-weaving',
+        number: 5,
+        title: 'Atelier Cloth Inspection & Grading',
+        duration: '18 min',
+        overview:
+          'Apply the 4-point inspection system to flag slubs, broken picks, and shade bands.',
+        keyTakeaways: [
+          'Flag shade variation side-to-center-to-side before cutting tailored panels.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+    ],
+  },
+  {
+    id: 'course-knitting',
+    title: 'Weft & Warp Knitting Technology',
+    subtitle: 'Jersey, interlock, rib, tricot structures, and loop geometry.',
+    category: 'Textiles',
+    level: 'Intermediate',
+    instructor: INSTRUCTORS.julian,
+    rating: 4.8,
+    reviewCount: 71,
+    lessonCount: 4,
+    duration: '3h 25m',
+    image: IMAGES.draping,
+    overview:
+      'Dive into loop-forming mechanics across circular weft knitting, flat-bed V-bed shaping, and high-speed warp knitting (tricot and raschel lace).',
+    outcomes: [
+      'Differentiate knit, tuck, and miss/float stitches on cam diagrams',
+      'Control wale/course density, spirality, and stretch recovery in jersey and rib',
+      'Specify warp-knitted power-mesh, tricot linings, and engineered raschel trims',
+    ],
+    lessons: [
+      {
+        id: 'kn-l1',
+        courseId: 'course-knitting',
+        number: 1,
+        title: 'Loop Formation, Jersey & Interlock',
+        duration: '19 min',
+        overview:
+          'Analyze needle cam tracks, sinker timing, and double-knit interlock stability.',
+        keyTakeaways: [
+          'Interlock combines two alternating rib courses for smooth, non-curling drape.',
+        ],
+        notes: [],
+        resources: [
+          {
+            id: 'r-kn1',
+            title: 'Weft Knit Cam Notation Guide.pdf',
+            type: 'Guide',
+            size: '1.3 MB',
+          },
+        ],
+        qa: [],
+      },
+      {
+        id: 'kn-l2',
+        courseId: 'course-knitting',
+        number: 2,
+        title: 'Warp Knitting & Dimensional Raschel',
+        duration: '22 min',
+        overview:
+          'Explore guide-bar lapping diagrams for breathable spacer knits and couture lace.',
+        keyTakeaways: [
+          'Underlaps carry yarn across wales, setting lateral modulus and tear resistance.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'kn-l3',
+        courseId: 'course-knitting',
+        number: 3,
+        title: 'V-Bed Shaping & Seamless Wholegarment',
+        duration: '24 min',
+        overview:
+          'Transfer loops on flat-bed machines to sculpt zero-cut-waste knitwear panels.',
+        keyTakeaways: [
+          'Loop-transfer widening builds clean raglan shoulders without bulky seam allowances.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'kn-l4',
+        courseId: 'course-knitting',
+        number: 4,
+        title: 'Stretch Recovery & Spirality Control',
+        duration: '20 min',
+        overview:
+          'Diagnose course skew and elastane plating ratios for fitted knit silhouettes.',
+        keyTakeaways: [
+          'Plating 20-denier elastane on every second course improves waist recovery.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+    ],
+  },
+  {
+    id: 'course-technical-textiles',
+    title: 'Technical Textiles & Smart Membranes',
+    subtitle: 'Waterproof-breathable laminates, aramids, and conductive e-textiles.',
+    category: 'Technical Textiles',
+    level: 'Advanced',
+    instructor: INSTRUCTORS.julian,
+    rating: 4.9,
+    reviewCount: 58,
+    lessonCount: 4,
+    duration: '3h 50m',
+    image: IMAGES.couture,
+    overview:
+      'Bridge high fashion with performance engineering. Study microporous PTFE/PU membranes, 3-layer seam-taped shells, high-tenacity para-aramids, and conductive silver-yarn integration.',
+    outcomes: [
+      'Evaluate hydrostatic head, MVTR breathability, and DWR finish durability',
+      'Design 3-layer bonded outerwear with ultrasonic welding and seam-seal tapes',
+      'Integrate flexible conductive traces and thermoregulating phase-change materials',
+    ],
+    lessons: [
+      {
+        id: 'tt-l1',
+        courseId: 'course-technical-textiles',
+        number: 1,
+        title: 'Membrane Laminates & Seam Sealing',
+        duration: '24 min',
+        overview:
+          'Balance waterproof column resistance with vapor permeability in performance shells.',
+        keyTakeaways: [
+          'Hydrophilic monolithic membranes transfer vapor via molecular diffusion without pores.',
+        ],
+        notes: [
+          {
+            id: 'n-tt1',
+            timestamp: '09:12',
+            text: 'Keep seam-tape heat press dwell time calibrated so face-fabric DWR stays intact.',
+          },
+        ],
+        resources: [
+          {
+            id: 'r-tt1',
+            title: '3-Layer Laminate Spec Sheet.pdf',
+            type: 'Guide',
+            size: '2.0 MB',
+          },
+        ],
+        qa: [],
+      },
+      {
+        id: 'tt-l2',
+        courseId: 'course-technical-textiles',
+        number: 2,
+        title: 'Protective Fibers & Conductive Yarns',
+        duration: '23 min',
+        overview:
+          'Engineer cut-resistant, flame-retardant, and wearable-sensor textile assemblies.',
+        keyTakeaways: [
+          'Co-spun stainless steel and silver-coated polyamide allow washable garment circuits.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'tt-l3',
+        courseId: 'course-technical-textiles',
+        number: 3,
+        title: 'Ultrasonic Bonding & Laser Perforation',
+        duration: '21 min',
+        overview:
+          'Replace stitched seams with clean thermal welds and zoned ventilation patterns.',
+        keyTakeaways: [
+          'Thermoplastic face fabrics weld cleanly at 20–40 kHz without needle holes.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'tt-l4',
+        courseId: 'course-technical-textiles',
+        number: 4,
+        title: 'Phase-Change & Thermoregulating Finishes',
+        duration: '22 min',
+        overview:
+          'Integrate microencapsulated PCMs and reflective linings into alpine outerwear.',
+        keyTakeaways: [
+          'Position PCM microcapsules on the inner lining layer closest to the microclimate.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+    ],
+  },
+  {
+    id: 'course-nonwovens',
+    title: 'Nonwovens & Bonded Web Engineering',
+    subtitle: 'Spunbond, meltblown, needlepunch felts, and fusible interlinings.',
+    category: 'Technical Textiles',
+    level: 'Intermediate',
+    instructor: INSTRUCTORS.amara,
+    rating: 4.7,
+    reviewCount: 52,
+    lessonCount: 4,
+    duration: '3h 05m',
+    image: IMAGES.assignmentBodice,
+    overview:
+      'Explore web formation and bonding without weaving or knitting. Master needlepunched architectural felts, spunlace luxury substrates, and fusible collar/lapel interlinings.',
+    outcomes: [
+      'Compare dry-laid, wet-laid, spunbond, and meltblown web architectures',
+      'Select thermal, hydroentangled, or chemical-bonded nonwovens for garment structure',
+      'Match fusible interlining dot-coating resin and base weight to delicate silk or wool',
+    ],
+    lessons: [
+      {
+        id: 'nw-l1',
+        courseId: 'course-nonwovens',
+        number: 1,
+        title: 'Web Formation & Bonding Methods',
+        duration: '20 min',
+        overview:
+          'From carded fiber batts and needlepunching to ultra-fine meltblown filtration.',
+        keyTakeaways: [
+          'Hydroentangling uses high-pressure water jets to create soft, drapeable nonwoven webs.',
+        ],
+        notes: [],
+        resources: [
+          {
+            id: 'r-nw1',
+            title: 'Tailoring Interlining Selection Chart.pdf',
+            type: 'Template',
+            size: '1.2 MB',
+          },
+        ],
+        qa: [],
+      },
+      {
+        id: 'nw-l2',
+        courseId: 'course-nonwovens',
+        number: 2,
+        title: 'Fusible Interlinings in Tailored Garments',
+        duration: '21 min',
+        overview:
+          'Prevent strike-through and delamination when fusing tailored collars and plackets.',
+        keyTakeaways: [
+          'Test peel strength and shrinkage after steam pressing on actual production cloth.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'nw-l3',
+        courseId: 'course-nonwovens',
+        number: 3,
+        title: 'Needlepunch & Architectural Felts',
+        duration: '19 min',
+        overview:
+          'Sculpt raw-edge wool and recycled PET felts for structured outerwear silhouettes.',
+        keyTakeaways: [
+          'Cross-lapped carded webs balance tensile strength across machine and cross directions.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'nw-l4',
+        courseId: 'course-nonwovens',
+        number: 4,
+        title: 'Spunbond, Meltblown & Biodegradable Webs',
+        duration: '22 min',
+        overview:
+          'Evaluate SMS composites, PLA bio-nonwovens, and breathable garment covers.',
+        keyTakeaways: [
+          'Sub-micron meltblown layers create high surface area for acoustic and thermal insulation.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+    ],
+  },
+  {
+    id: 'course-textile-testing',
+    title: 'Textile Testing & Quality Assurance',
+    subtitle: 'ISO/ASTM tensile, Martindale abrasion, pilling, and colorfastness.',
+    category: 'Technical Textiles',
+    level: 'Advanced',
+    instructor: INSTRUCTORS.amara,
+    rating: 4.9,
+    reviewCount: 76,
+    lessonCount: 5,
+    duration: '4h 00m',
+    image: IMAGES.illustration,
+    overview:
+      'Build laboratory rigor for luxury fashion production. Condition specimens at standard 20°C / 65% RH and run ASTM/ISO mechanical, dimensional stability, and colorfastness evaluations.',
+    outcomes: [
+      'Conduct grab/strip tensile, Elmendorf tear, and seam-slippage strength tests',
+      'Grade Martindale abrasion cycles, ICI pilling boxes, and crease recovery angles',
+      'Assess wash, crock, and light colorfastness using AATCC/ISO grey scales',
+    ],
+    lessons: [
+      {
+        id: 'tq-l1',
+        courseId: 'course-textile-testing',
+        number: 1,
+        title: 'Standard Conditioning, GSM & Tensile Testing',
+        duration: '22 min',
+        overview:
+          'Prepare specimens in controlled atmosphere chambers and interpret load-elongation curves.',
+        keyTakeaways: [
+          'Moisture shifts cellulosic strength significantly—always condition 24 hours at 65% RH.',
+        ],
+        notes: [
+          {
+            id: 'n-tq1',
+            timestamp: '07:45',
+            text: 'Record both warp and weft breaking force separately to catch directional weakness.',
+          },
+        ],
+        resources: [
+          {
+            id: 'r-tq1',
+            title: 'VOGUE QA Lab Testing Protocol.pdf',
+            type: 'Guide',
+            size: '2.3 MB',
+          },
+        ],
+        qa: [],
+      },
+      {
+        id: 'tq-l2',
+        courseId: 'course-textile-testing',
+        number: 2,
+        title: 'Abrasion, Pilling & Colorfastness Grading',
+        duration: '25 min',
+        overview:
+          'Evaluate Martindale rub endpoints and wet/dry crocking transfer against grey scales.',
+        keyTakeaways: [
+          'Luxury coat fabrics typically target 25,000+ Martindale cycles and Grade 4+ crocking.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'tq-l3',
+        courseId: 'course-textile-testing',
+        number: 3,
+        title: 'Tear Strength & Seam Slippage Control',
+        duration: '21 min',
+        overview:
+          'Run Elmendorf pendulum tear and fixed-opening seam slippage tests on delicate silks.',
+        keyTakeaways: [
+          'Low-twist satin weaves require deeper seam allowances and French seams to resist slippage.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'tq-l4',
+        courseId: 'course-textile-testing',
+        number: 4,
+        title: 'Dimensional Stability & Skew Testing',
+        duration: '19 min',
+        overview:
+          'Quantify washing shrinkage, steam relaxation, and torque spirality in garments.',
+        keyTakeaways: [
+          'Pre-shrink natural linen and wool yardage via London shrinking before marker cutting.',
+        ],
+        notes: [],
+        resources: [],
+        qa: [],
+      },
+      {
+        id: 'tq-l5',
+        courseId: 'course-textile-testing',
+        number: 5,
+        title: 'Drape Coefficient & Care Label Spec',
+        duration: '22 min',
+        overview:
+          'Measure Cusick drapemeter silhouettes and write compliant ISO 3758 care instructions.',
+        keyTakeaways: [
+          'Base final care labels on the weakest component, including trims and interlinings.',
         ],
         notes: [],
         resources: [],

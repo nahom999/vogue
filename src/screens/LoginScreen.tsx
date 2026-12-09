@@ -40,14 +40,8 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
     }
 
     setErrorMessage(
-      `Invalid student credentials. Use "${DEMO_CREDENTIALS.username}" and "${DEMO_CREDENTIALS.password}".`
+      'Invalid username or password. Please check your credentials and try again.'
     );
-  };
-
-  const handleAutofill = () => {
-    setUsername(DEMO_CREDENTIALS.username);
-    setPassword(DEMO_CREDENTIALS.password);
-    setErrorMessage(null);
   };
 
   return (
@@ -90,7 +84,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
                   setUsername(text);
                   if (errorMessage) setErrorMessage(null);
                 }}
-                placeholder="Enter assigned username"
+                placeholder="Enter your username"
                 placeholderTextColor={Colors.textSubtle}
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -111,7 +105,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
                   setPassword(text);
                   if (errorMessage) setErrorMessage(null);
                 }}
-                placeholder="Enter assigned password"
+                placeholder="Enter your password"
                 placeholderTextColor={Colors.textSubtle}
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
@@ -160,38 +154,6 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
                 }
               />
             </View>
-          </View>
-
-          {/* Assigned Credentials Box */}
-          <View style={[styles.credentialsCard, Shadows.subtle]}>
-            <View style={styles.credHeader}>
-              <View style={styles.credBadge}>
-                <Ionicons
-                  name="key-outline"
-                  size={14}
-                  color={Colors.burgundy}
-                />
-                <Text style={styles.credOverline}>ASSIGNED STUDENT ACCESS</Text>
-              </View>
-            </View>
-
-            <View style={styles.credRow}>
-              <Text style={styles.credKey}>Username</Text>
-              <Text style={styles.credValue}>{DEMO_CREDENTIALS.username}</Text>
-            </View>
-            <View style={styles.credRow}>
-              <Text style={styles.credKey}>Password</Text>
-              <Text style={styles.credValue}>{DEMO_CREDENTIALS.password}</Text>
-            </View>
-
-            <PillButton
-              label="Fill Assigned Credentials"
-              variant="secondary"
-              compact
-              fullWidth
-              onPress={handleAutofill}
-              style={{ marginTop: 12 }}
-            />
           </View>
 
           <Text style={styles.footerNote}>
@@ -309,46 +271,6 @@ const styles = StyleSheet.create({
   },
   submitWrap: {
     marginTop: 20,
-  },
-  credentialsCard: {
-    marginTop: 18,
-    backgroundColor: Colors.surface,
-    borderRadius: Layout.cardRadius,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    padding: 16,
-  },
-  credHeader: {
-    marginBottom: 10,
-  },
-  credBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  credOverline: {
-    fontFamily: Fonts.sansSemiBold,
-    fontSize: 10.5,
-    letterSpacing: 1.3,
-    color: Colors.burgundy,
-  },
-  credRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 6,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  credKey: {
-    fontFamily: Fonts.sansRegular,
-    fontSize: 13,
-    color: Colors.textMuted,
-  },
-  credValue: {
-    fontFamily: Fonts.sansSemiBold,
-    fontSize: 13.5,
-    color: Colors.charcoal,
   },
   footerNote: {
     fontFamily: Fonts.sansRegular,
