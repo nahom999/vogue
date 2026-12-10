@@ -192,7 +192,7 @@ export const QuizScreen: React.FC<Props> = ({ route, navigation }) => {
             <Text style={styles.resultSub}>
               {scorePercent >= 66
                 ? 'Strong command of bodice block balance, dart tips, and seam truing.'
-                : 'Review Amara K.’s studio notes below and retake whenever ready.'}
+                : 'Review Abeba’s studio notes below and retake whenever ready.'}
             </Text>
           </View>
 

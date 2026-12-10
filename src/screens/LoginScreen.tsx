@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   KeyboardAvoidingView,
+  Modal,
   Platform,
   ScrollView,
   StyleSheet,
@@ -10,38 +11,31 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
-import { RootStackParamList } from '../navigation/types';
-import { DEMO_CREDENTIALS } from '../data/mockData';
+import { ROLE_DEMO_ACCOUNTS } from '../data/roleMockData';
+import { useAppState } from '../context/AppContext';
 import { Colors, Fonts, Layout, Shadows } from '../theme/tokens';
 import { PillButton } from '../components/PillButton';
+import { StatusBadge } from '../components/StatusBadge';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Login'>;
-
-export const LoginScreen: React.FC<Props> = ({ navigation }) => {
+export const LoginScreen: React.FC = () => {
+  const { loginWithCredentials } = useAppState();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [demoModalOpen, setDemoModalOpen] = useState(false);
 
   const handleSignIn = () => {
-    const cleanUser = username.trim().toLowerCase();
-    const cleanPass = password.trim();
-
-    if (
-      (cleanUser === DEMO_CREDENTIALS.username.toLowerCase() ||
-        cleanUser === 'nahom m.') &&
-      cleanPass === DEMO_CREDENTIALS.password
-    ) {
-      setErrorMessage(null);
-      navigation.replace('Welcome');
+    const result = loginWithCredentials(username, password);
+    if (!result.ok) {
+      setErrorMessage(
+        result.error ??
+          'Invalid username or password. Please check your credentials and try again.'
+      );
       return;
     }
-
-    setErrorMessage(
-      'Invalid username or password. Please check your credentials and try again.'
-    );
+    setErrorMessage(null);
   };
 
   return (
@@ -60,18 +54,21 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
             <Text style={styles.schoolOverline}>VOGUE SCHOOL OF FASHION</Text>
             <Text style={styles.brandWordmark}>VOGUE</Text>
             <View style={styles.hairline} />
-            <Text style={styles.portalSubtitle}>Student Learning Portal</Text>
+            <Text style={styles.portalSubtitle}>
+              Academic & Atelier Learning Portal
+            </Text>
           </View>
 
-          {/* Login Form Card */}
+          {/* Shared Role-Aware Login Form Card */}
           <View style={[styles.formCard, Shadows.card]}>
-            <Text style={styles.formTitle}>Student Sign In</Text>
+            <Text style={styles.formTitle}>Sign In</Text>
             <Text style={styles.formDesc}>
-              Enter your assigned VOGUE School of Fashion credentials to access
-              courses, assignments, and your student portfolio.
+              Enter your VOGUE username or email and password. Your account role
+              automatically opens your Student, Instructor, or Administrator
+              workspace.
             </Text>
 
-            <Text style={styles.fieldLabel}>Username</Text>
+            <Text style={styles.fieldLabel}>Username or Email</Text>
             <View style={styles.inputRow}>
               <Ionicons
                 name="person-outline"
@@ -84,7 +81,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
                   setUsername(text);
                   if (errorMessage) setErrorMessage(null);
                 }}
-                placeholder="Enter your username"
+                placeholder="Enter username or email"
                 placeholderTextColor={Colors.textSubtle}
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -156,11 +153,86 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
             </View>
           </View>
 
+          {/* Subtle Prototype Role Switcher Link */}
+          <TouchableOpacity
+            onPress={() => setDemoModalOpen(true)}
+            style={styles.demoTrigger}
+            accessibilityRole="button"
+            accessibilityLabel="Preview prototype role accounts"
+          >
+            <Ionicons
+              name="sparkles-outline"
+              size={15}
+              color={Colors.burgundy}
+            />
+            <Text style={styles.demoTriggerText}>
+              Prototype Demo Accounts (Student · Instructor · Admin)
+            </Text>
+          </TouchableOpacity>
+
           <Text style={styles.footerNote}>
-            VOGUE School of Fashion · Academic Prototype
+            VOGUE School of Fashion · Single-App Role Portal
           </Text>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      {/* Demo Accounts Modal */}
+      <Modal
+        visible={demoModalOpen}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setDemoModalOpen(false)}
+      >
+        <View style={styles.modalBackdrop}>
+          <View style={styles.modalSheet}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Prototype Demo Roles</Text>
+              <TouchableOpacity
+                onPress={() => setDemoModalOpen(false)}
+                style={styles.closeBtn}
+              >
+                <Ionicons name="close" size={22} color={Colors.charcoal} />
+              </TouchableOpacity>
+            </View>
+            <Text style={styles.modalSub}>
+              Select a role below to fill its demo credentials into the shared
+              login screen.
+            </Text>
+
+            {ROLE_DEMO_ACCOUNTS.map((acc) => {
+              const badgeTone =
+                acc.role === 'ADMIN'
+                  ? 'gold'
+                  : acc.role === 'INSTRUCTOR'
+                  ? 'burgundy'
+                  : 'blush';
+              return (
+                <TouchableOpacity
+                  key={acc.id}
+                  activeOpacity={0.86}
+                  onPress={() => {
+                    setUsername(acc.username);
+                    setPassword(acc.password);
+                    setErrorMessage(null);
+                    setDemoModalOpen(false);
+                  }}
+                  style={styles.roleOptionCard}
+                >
+                  <View style={styles.roleOptionTop}>
+                    <StatusBadge label={acc.role} tone={badgeTone} />
+                    <Text style={styles.roleFillHint}>Tap to fill →</Text>
+                  </View>
+                  <Text style={styles.roleName}>{acc.displayName}</Text>
+                  <Text style={styles.roleMeta}>{acc.title}</Text>
+                  <Text style={styles.roleCreds}>
+                    Username: {acc.username} · Password: {acc.password}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
@@ -272,11 +344,96 @@ const styles = StyleSheet.create({
   submitWrap: {
     marginTop: 20,
   },
+  demoTrigger: {
+    minHeight: 44,
+    marginTop: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  demoTriggerText: {
+    fontFamily: Fonts.sansSemiBold,
+    fontSize: 12.5,
+    color: Colors.burgundy,
+  },
   footerNote: {
     fontFamily: Fonts.sansRegular,
     fontSize: 11.5,
     color: Colors.textSubtle,
     textAlign: 'center',
-    marginTop: 20,
+    marginTop: 8,
+  },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: Colors.overlayDark,
+    justifyContent: 'flex-end',
+  },
+  modalSheet: {
+    backgroundColor: Colors.surface,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 20,
+    paddingBottom: 32,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  modalTitle: {
+    fontFamily: Fonts.serifBold,
+    fontSize: 21,
+    color: Colors.charcoal,
+  },
+  closeBtn: {
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalSub: {
+    fontFamily: Fonts.sansRegular,
+    fontSize: 13,
+    lineHeight: 19,
+    color: Colors.textMuted,
+    marginTop: 4,
+    marginBottom: 14,
+  },
+  roleOptionCard: {
+    backgroundColor: Colors.warmIvory,
+    borderRadius: Layout.cardRadiusSmall,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: 14,
+    marginBottom: 10,
+  },
+  roleOptionTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  roleFillHint: {
+    fontFamily: Fonts.sansSemiBold,
+    fontSize: 12,
+    color: Colors.burgundy,
+  },
+  roleName: {
+    fontFamily: Fonts.serifSemiBold,
+    fontSize: 17,
+    color: Colors.charcoal,
+    marginTop: 8,
+  },
+  roleMeta: {
+    fontFamily: Fonts.sansRegular,
+    fontSize: 12.5,
+    color: Colors.textMuted,
+    marginTop: 2,
+  },
+  roleCreds: {
+    fontFamily: Fonts.sansMedium,
+    fontSize: 12,
+    color: Colors.charcoal,
+    marginTop: 6,
   },
 });

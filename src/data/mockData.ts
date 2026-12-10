@@ -44,19 +44,19 @@ export const STUDENT_PROFILE = {
 export const INSTRUCTORS: Record<string, Instructor> = {
   amara: {
     id: 'inst-amara',
-    name: 'Amara K.',
+    name: 'Abeba',
     title: 'Master Pattern Cutter & Creative Director',
     avatar: IMAGES.instructorAmara,
   },
   claire: {
     id: 'inst-claire',
-    name: 'Claire Moreau',
+    name: 'Hana',
     title: 'Senior Draping & Silk Atelier Lead',
     avatar: IMAGES.instructorAmara,
   },
   julian: {
     id: 'inst-julian',
-    name: 'Julian Vance',
+    name: 'Abel',
     title: 'Textile Manipulation & Research Chair',
     avatar: IMAGES.instructorAmara,
   },
@@ -137,7 +137,7 @@ export const COURSES: Course[] = [
         qa: [
           {
             id: 'q-1',
-            studentName: 'Camille R.',
+            studentName: 'Hana',
             question: 'Should we measure over a fitted camisole or directly on the form?',
             instructorReply:
               'Measure over a lightweight, unpadded foundation garment for accurate bust apex placement.',
@@ -195,7 +195,7 @@ export const COURSES: Course[] = [
           },
           {
             id: 'q-3',
-            studentName: 'Mateo L.',
+            studentName: 'Abebe',
             question: 'What seam allowance works best for our first muslin toile?',
             instructorReply:
               'Use 1.5 cm on side and shoulder seams, and 1 cm along necklines and armholes.',
@@ -237,7 +237,7 @@ export const COURSES: Course[] = [
         qa: [
           {
             id: 'q-4',
-            studentName: 'Sora T.',
+            studentName: 'Abel',
             question: 'Can we split one large bust dart into two smaller waist darts?',
             instructorReply:
               'Yes — divide the total intake evenly and angle both darts slightly away from the apex.',
@@ -1400,7 +1400,7 @@ export const INITIAL_ASSIGNMENTS: Assignment[] = [
     uploadedFileName: null,
     instructorFeedback:
       'Good proportion and clean seam lines. Refine the waist shaping before the next submission.',
-    instructorName: 'Amara K.',
+    instructorName: 'Abeba',
   },
 ];
 
@@ -1569,7 +1569,7 @@ export const CERTIFICATES: Certificate[] = [
     id: 'cert-1',
     courseTitle: 'Editorial Fashion Illustration',
     studentName: 'Nahom M.',
-    instructorName: 'Amara K.',
+    instructorName: 'Abeba',
     completedDate: 'December 2, 2026',
     certificateCode: 'VOGUE-AT-2026-8419',
     hours: '2h 55m · Studio Distinction',
@@ -1590,7 +1590,7 @@ export const INITIAL_NOTIFICATIONS: AppNotification[] = [
   {
     id: 'notif-2',
     type: 'feedback',
-    title: 'Instructor Feedback from Amara K.',
+    title: 'Instructor Feedback from Abeba',
     body: '“Good proportion and clean seam lines. Refine the waist shaping before the next submission.”',
     timestamp: '2h ago',
     read: false,
@@ -1601,7 +1601,7 @@ export const INITIAL_NOTIFICATIONS: AppNotification[] = [
     id: 'notif-3',
     type: 'course',
     title: 'New Course Released: Tailored Outerwear',
-    body: 'Explore hand-pad-stitched lapels and bespoke coatmaking with Amara K.',
+    body: 'Explore hand-pad-stitched lapels and bespoke coatmaking with Abeba.',
     timestamp: 'Yesterday',
     read: false,
     targetScreen: 'CourseDetails',

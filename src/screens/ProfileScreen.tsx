@@ -33,6 +33,7 @@ export const ProfileScreen: React.FC = () => {
     getCourseProgress,
     portfolioProjects,
     unreadNotificationCount,
+    logout,
   } = useAppState();
 
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -178,7 +179,7 @@ export const ProfileScreen: React.FC = () => {
 
           <TouchableOpacity
             activeOpacity={0.85}
-            onPress={() => navigation.replace('Login')}
+            onPress={logout}
             style={[styles.menuRow, Shadows.subtle]}
           >
             <View
@@ -248,7 +249,7 @@ export const ProfileScreen: React.FC = () => {
               <View style={styles.prefInfo}>
                 <Text style={styles.prefTitle}>Instructor Critique Alerts</Text>
                 <Text style={styles.prefSub}>
-                  Notify when Amara K. reviews a submission
+                  Notify when Abeba reviews a submission
                 </Text>
               </View>
               <Switch

@@ -1,5 +1,7 @@
 import { ImageSourcePropType } from 'react-native';
 
+export type UserRole = 'STUDENT' | 'INSTRUCTOR' | 'ADMIN';
+
 export type CourseCategory =
   | 'All'
   | 'Pattern Making'
@@ -10,6 +12,8 @@ export type CourseCategory =
   | 'Couture';
 
 export type CourseLevel = 'All Levels' | 'Beginner' | 'Intermediate' | 'Advanced';
+
+export type CourseStatus = 'Published' | 'Pending Approval' | 'Draft' | 'Archived';
 
 export interface Instructor {
   id: string;
@@ -27,7 +31,7 @@ export interface LessonNote {
 export interface LessonResource {
   id: string;
   title: string;
-  type: 'PDF' | 'Guide' | 'Template';
+  type: 'PDF' | 'Guide' | 'Template' | 'Slides' | 'Video';
   size: string;
 }
 
@@ -54,6 +58,10 @@ export interface Lesson {
   assignmentId?: string;
   hasQuiz?: boolean;
   quizId?: string;
+  moduleName?: string;
+  required?: boolean;
+  published?: boolean;
+  videoLabel?: string;
 }
 
 export interface Course {
@@ -72,6 +80,8 @@ export interface Course {
   outcomes: string[];
   lessons: Lesson[];
   featured?: boolean;
+  status?: CourseStatus;
+  capacity?: number;
 }
 
 export type AssignmentStatus = 'Not Started' | 'In Review' | 'Approved';
@@ -91,7 +101,10 @@ export interface Assignment {
   instructorFeedback: string;
   instructorName: string;
   submittedAt?: string;
+  maxMarks?: number;
 }
+
+export type QuizQuestionType = 'multiple-choice' | 'true-false' | 'short-answer';
 
 export interface QuizQuestion {
   id: string;
@@ -99,6 +112,9 @@ export interface QuizQuestion {
   options: string[];
   correctIndex: number;
   explanation: string;
+  type?: QuizQuestionType;
+  marks?: number;
+  sampleAnswer?: string;
 }
 
 export interface Quiz {
@@ -108,6 +124,10 @@ export interface Quiz {
   title: string;
   duration: string;
   questions: QuizQuestion[];
+  passingScore?: number;
+  timeLimitMinutes?: number;
+  allowRetakes?: boolean;
+  availableUntil?: string;
 }
 
 export interface PortfolioProject {
@@ -160,4 +180,140 @@ export interface AppNotification {
   read: boolean;
   targetScreen?: 'Assignment' | 'CourseDetails' | 'Achievements';
   targetId?: string;
+}
+
+export interface AuthAccount {
+  id: string;
+  username: string;
+  email: string;
+  password: string;
+  role: UserRole;
+  displayName: string;
+  title: string;
+  avatar: ImageSourcePropType;
+  active: boolean;
+}
+
+export type SubmissionReviewStatus =
+  | 'Needs Grading'
+  | 'Approved'
+  | 'Returned'
+  | 'Resubmit Requested';
+
+export interface StudentSubmission {
+  id: string;
+  assignmentId: string;
+  assignmentTitle: string;
+  courseId: string;
+  courseTitle: string;
+  studentId: string;
+  studentName: string;
+  studentAvatar: ImageSourcePropType;
+  submittedAt: string;
+  isLate: boolean;
+  image: ImageSourcePropType;
+  attachmentName: string;
+  notes: string;
+  status: SubmissionReviewStatus;
+  grade?: number;
+  maxMarks: number;
+  feedback: string;
+}
+
+export interface StudentAccountRecord {
+  id: string;
+  name: string;
+  username: string;
+  email: string;
+  program: string;
+  cohort: string;
+  avatar: ImageSourcePropType;
+  status: 'Active' | 'Pending' | 'Inactive';
+  enrolledCourseIds: string[];
+  averageProgress: number;
+  averageScore: number;
+  attendanceRate: number;
+  needsSupport: boolean;
+  portfolioCount: number;
+  certificateRecommended?: boolean;
+  lastActive: string;
+}
+
+export interface InstructorAccountRecord {
+  id: string;
+  name: string;
+  username: string;
+  email: string;
+  title: string;
+  avatar: ImageSourcePropType;
+  status: 'Active' | 'Inactive';
+  assignedCourseIds: string[];
+  lastActive: string;
+}
+
+export type AttendanceMark = 'Present' | 'Late' | 'Absent';
+
+export interface ClassSession {
+  id: string;
+  courseId: string;
+  courseTitle: string;
+  title: string;
+  date: string;
+  time: string;
+  room: string;
+  instructorName: string;
+  attendance: Record<string, AttendanceMark>;
+}
+
+export interface QuizAttemptRecord {
+  id: string;
+  quizId: string;
+  quizTitle: string;
+  studentName: string;
+  score: number;
+  total: number;
+  submittedAt: string;
+  durationUsed: string;
+  feedback?: string;
+}
+
+export interface CertificateIssuanceRecord extends Certificate {
+  courseId: string;
+  status: 'Issued' | 'Pending Approval' | 'Revoked';
+}
+
+export interface PlatformAnnouncement {
+  id: string;
+  title: string;
+  body: string;
+  audience: 'All Users' | 'Instructors' | 'Students' | 'Selected Course';
+  category:
+    | 'Deadline Reminder'
+    | 'Exam Notice'
+    | 'New Course'
+    | 'Account Activation'
+    | 'Platform Update';
+  courseTitle?: string;
+  sentAt: string;
+  sentBy: string;
+}
+
+export interface AuditLogEntry {
+  id: string;
+  actor: string;
+  role: UserRole;
+  action: string;
+  target: string;
+  timestamp: string;
+}
+
+export interface EnrollmentRecord {
+  id: string;
+  studentId: string;
+  studentName: string;
+  courseId: string;
+  courseTitle: string;
+  status: 'Active' | 'Pending' | 'Completed';
+  enrolledAt: string;
+  progressPercent: number;
 }
